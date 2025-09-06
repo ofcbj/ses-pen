@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SES Company Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 상단 정보 바 -->
+        <div class="top-bar">
+            <div class="company-name">テックパートナーズ株式会社</div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-icon">💰</span>
+                    <span id="money">¥10,000,000</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">⭐</span>
+                    <span id="reputation">評判: 75</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">👥</span>
+                    <span id="employees">社員: 5名</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 사무실 뷰 -->
+        <div class="office-view">
+            <div class="office-bg"></div>
+            <div class="desk">
+                <div class="computer"></div>
+            </div>
+
+            <!-- 재무 버튼 -->
+            <button class="finance-btn" onclick="showFinance()">
+                💰 財務管理
+            </button>
+
+            <!-- 메인 액션 버튼 -->
+            <div class="action-buttons">
+                <button class="action-btn btn-projects" onclick="showProjects()">
+                    📋 案件リスト
+                </button>
+                <button class="action-btn btn-talents" onclick="showTalents()">
+                    👥 人材リスト
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 案件リストポップアップ -->
+    <div id="projectsPopup" class="popup-overlay">
+        <div class="popup-window">
+            <div class="popup-header">
+                <div class="popup-title">📋 利用可能な案件</div>
+                <button class="close-btn" onclick="closePopup('projectsPopup')">×</button>
+            </div>
+            <div class="popup-content">
+                <div class="project-list" id="projectList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 人材リストポップアップ -->
+    <div id="talentsPopup" class="popup-overlay">
+        <div class="popup-window">
+            <div class="popup-header">
+                <div class="popup-title">👥 エンジニアリスト</div>
+                <button class="close-btn" onclick="closePopup('talentsPopup')">×</button>
+            </div>
+            <div class="popup-content">
+                <div class="talent-list" id="talentList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 財務管理ポップアップ -->
+    <div id="financePopup" class="finance-popup">
+        <div class="finance-window">
+            <div class="finance-header">
+                <div class="finance-title">💰 財務管理</div>
+                <button class="close-btn" onclick="closePopup('financePopup')">×</button>
+            </div>
+            
+            <!-- タブナビゲーション -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" onclick="switchTab('income')">📈 収入</button>
+                <button class="tab-btn" onclick="switchTab('expense')">📉 支出</button>
+            </div>
+            
+            <!-- タブコンテンツ -->
+            <div class="tab-content">
+                <!-- 月次サマリー -->
+                <div class="monthly-summary">
+                    <div class="summary-item">
+                        <div class="summary-label">総収入</div>
+                        <div class="summary-value income" id="totalIncome">¥0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">総支出</div>
+                        <div class="summary-value expense" id="totalExpense">¥0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">純利益</div>
+                        <div class="summary-value net" id="netProfit">¥0</div>
+                    </div>
+                </div>
+                
+                <!-- 収入タブ -->
+                <div id="incomeTab" class="tab-panel active">
+                    <h3 style="margin-bottom: 20px; color: #2c3e50;">📈 進行中の案件</h3>
+                    <div id="incomeList"></div>
+                </div>
+                
+                <!-- 支出タブ -->
+                <div id="expenseTab" class="tab-panel">
+                    <h3 style="margin-bottom: 20px; color: #2c3e50;">📉 月次支出</h3>
+                    <div id="expenseList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
